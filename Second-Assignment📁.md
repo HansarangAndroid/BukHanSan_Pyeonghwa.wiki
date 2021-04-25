@@ -1,3 +1,7 @@
+<p align="center">
+<img src = "https://user-images.githubusercontent.com/56873136/115570797-60d41400-a2f9-11eb-80db-6b932b9597b5.gif" width = 26%> <img src = "https://user-images.githubusercontent.com/56873136/115291922-49c5e280-a190-11eb-8e50-e848f2da21f9.gif" width = 26%> <img src = "https://user-images.githubusercontent.com/56873136/115292093-8265bc00-a190-11eb-97d7-28557112c2a1.gif" width = 26%></p>
+
+
 **<fragment_repository.xml>**
 <img src ="https://user-images.githubusercontent.com/56873136/115995649-0eeffe80-a617-11eb-80cb-cca95e64f318.png">
 
