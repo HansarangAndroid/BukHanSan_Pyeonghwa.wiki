@@ -1,5 +1,5 @@
 <p align="center">
-<img src = "https://user-images.githubusercontent.com/56873136/115570797-60d41400-a2f9-11eb-80db-6b932b9597b5.gif" width = 26%> <img src = "https://user-images.githubusercontent.com/56873136/115291922-49c5e280-a190-11eb-8e50-e848f2da21f9.gif" width = 26%> <img src = "https://user-images.githubusercontent.com/56873136/115292093-8265bc00-a190-11eb-97d7-28557112c2a1.gif" width = 26%></p>
+<img src = "https://user-images.githubusercontent.com/56873136/114044685-60338a80-98c2-11eb-968e-5e4cebc53bc3.gif" width = 25%> <img src = "https://user-images.githubusercontent.com/56873136/114131075-d8d72d00-993c-11eb-9dd0-1793285f9951.gif" width = 25%> <img src = "https://user-images.githubusercontent.com/56873136/114131678-007ac500-993e-11eb-9653-c24af15a9c10.gif" width = 25%></p>
 
 
 ### 🔥1주차 과제를 수행하면서 느낀점🔥  
@@ -123,4 +123,3 @@ description.value = LoremIpsum.getInstance().getWords(1000)
   
 ### 🔁 생명주기에 따른 로그 출력  
 <img src = "https://user-images.githubusercontent.com/56873136/114056729-ece34600-98cc-11eb-82bb-fb7bfebefd33.JPG">
-
