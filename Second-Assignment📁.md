@@ -67,6 +67,10 @@ class GithubRepoAdapter(private val listener: ItemClickListener): ListAdapter<Re
 <img src ="https://user-images.githubusercontent.com/56873136/115996251-7eff8400-a619-11eb-9833-3a1819c37280.png">
 
 <img src = "https://user-images.githubusercontent.com/56873136/115995735-67270080-a617-11eb-8a83-49ecfff1e738.png">
+
+## 📶 API Interface
+RxJava를 이용하기 때문에 return type은 Single로 지정해주었습니다.
+  
   
 **<GithubRepoApiService.kt>**
 ```
