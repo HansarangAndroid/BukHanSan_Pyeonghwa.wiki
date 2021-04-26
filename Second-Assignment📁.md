@@ -3,12 +3,13 @@
 
 
 ## 💾 Repository Fragment
-1️⃣ 초기 RecyclerView는 LinearLayout으로 설정하였습니다.
-2️⃣ SwitchCompat을 이용하여 GridLayoutManager로 변경할 수 있도록 하였습니다.
-3️⃣ Switch의 상태변화를 감지하는 MutableLiveData를 ViewModel에 만들었습니다.
-4️⃣ 이후 BindingAdapter에 Listener를 설정하여 xml에서 실시간으로 check여부를 받아올 수 있도록 설정했습니다.
+✅ 초기 RecyclerView는 LinearLayout으로 설정하였습니다.  
+✅ SwitchCompat을 이용하여 GridLayoutManager로 변경할 수 있도록 하였습니다.  
+✅ Switch의 상태변화를 감지하는 MutableLiveData를 ViewModel에 만들었습니다.  
+✅ 이후 BindingAdapter에 Listener를 설정하여 xml에서 실시간으로 check여부를 받아올 수 있도록 설정했습니다.  
+  
 <img src ="https://user-images.githubusercontent.com/56873136/115995649-0eeffe80-a617-11eb-80cb-cca95e64f318.png">  
-
+  
 **<BindingAdapter.kt>**
 ```
 @InverseBindingAdapter(attribute = "android:checked", event = "android:checkedAttrchanged")  
@@ -28,7 +29,7 @@ fun setCheckedChangeListener(switch: SwitchCompat, listener: InverseBindingListe
 }
 ```
 
-## 🔌 RecyclerView Adapter 
+## 🔌 RecyclerView Adapter  
 🔄 notifyDataSetChange()를 호출하면 모든 데이터를 호출하여 모든 데이터를 갱신하는 것은 많은 비용이 발생합니다.
 
 ⭕ DiffUtil의 ItemCallback을 이용하여 갱신 전 데이터와 갱신 후 데이터의 차이점을 계산하여 효율적으로 업데이트할 수 있도록 하였습니다.
@@ -61,11 +62,12 @@ class GithubRepoAdapter(private val listener: ItemClickListener): ListAdapter<Re
 ```
 
 ## 📐 DTO 
-➡ Data Class는 **Json To Kotlin Class**를 이용하여 자동으로 생성하였습니다.**
+➡ Data Class는 **Json To Kotlin Class**를 이용하여 자동으로 생성하였습니다.**  
+  
 <img src ="https://user-images.githubusercontent.com/56873136/115996251-7eff8400-a619-11eb-9833-3a1819c37280.png">
 
 <img src = "https://user-images.githubusercontent.com/56873136/115995735-67270080-a617-11eb-8a83-49ecfff1e738.png">
-
+  
 **<GithubRepoApiService.kt>**
 ```
 interface GithubRepoApiService {  
@@ -73,11 +75,15 @@ interface GithubRepoApiService {
     fun getRepository(@Path("username") username: String?): Single<GithubRepoModel>  
 }
 ```
+  
 ## 😄 Repository Pattern
-✅ DataSource를 통해서 local 혹은 remote에서 데이터를 가져옵니다. 
+✅ DataSource를 통해서 local 혹은 remote에서 데이터를 가져옵니다.  
 ✅ Repository는 이러한 DataSource를 캡슐화 시켜주고, ViewModel과 Data Layer의 Coupling을 느슨하게 만들어줄 수 있습니다.  
+   
 <img src ="https://user-images.githubusercontent.com/56873136/116037278-d269e480-a6a2-11eb-86f0-4424ebb222b2.png">
-**<GithubRepoDtaSource.kt>**
+  
+**<GithubRepoDtaSource.kt>**  
+  
 ```
 interface GithubRepoDataSource {  
     fun getGithubRepo(username: String?): Single<GithubRepoModel>  
@@ -114,6 +120,7 @@ class GithubRepoRepositoryImpl @Inject constructor(
 ```  
 ## ⚔ Hilt Module 
 **DataSourceModule.kt, RepostoryModule.kt, RetrofitModule.kt을 통하여 각각 필요한 객체들의 의존성을 생성해주었습니다.**
+  
 <img src = "https://user-images.githubusercontent.com/56873136/115996324-cbe35a80-a619-11eb-89c8-3c15361af2a3.png">
 
 **<GithubRepoViewModel.kt>**
@@ -133,9 +140,9 @@ fun getGithubRepo() {
 }
 ```  
 ## 📡 Swipe to Delete & Drag to Move Items
- Swipe와 Drag를 구현하기 위해서 ItemTouchCallback이라는 클래스를 만들었습니다. 
- 각각의 이벤트에 대한 행동은 Interface를 생성하여 뷰에서 처리하였습니다.
-
+Swipe와 Drag를 구현하기 위해서 ItemTouchCallback이라는 클래스를 만들었습니다.  
+각각의 이벤트에 대한 행동은 Interface를 생성하여 뷰에서 처리하였습니다.  
+  
 **<ItemTouchCallback.kt>**
 ```
 class ItemTouchCallback(private val listener: ItemTouchListener): ItemTouchHelper.Callback() {  
@@ -175,14 +182,16 @@ interface ItemTouchListener {
 ```
 
 ## ⛔ DeleteDialogFragment
-Swipe삭제시 Dialog를 띄워주었습니다.  뷰에서 바로 AlertDialog를 만들어 줄 수도 있지만 이번에는 DialogFragment를 이용하였습니다.
-
+Swipe삭제시 Dialog를 띄워주었습니다.  
+뷰에서 바로 AlertDialog를 만들어 줄 수도 있지만 이번에는 DialogFragment를 이용하였습니다.
+  
 <img src ="https://user-images.githubusercontent.com/56873136/115996529-98ed9680-a61a-11eb-9200-af610b56195f.png">
 
 
 ## Undo Delete
-🔙 Item 삭제시 삭제가 완료되었다는 SnackBar를 호출하고 Undo버튼을 누르면 삭제 이벤트가 취소되고 원래의 상태로 복구됩니다.
-
+  
+🔙 Item 삭제시 삭제가 완료되었다는 SnackBar를 호출하고 Undo버튼을 누르면 삭제 이벤트가 취소되고 원래의 상태로 복구됩니다.  
+  
 ```
 private fun showDeleteDialog(position: Int) {  
     val dialog = DeleteDialogFragment(object : DeleteDialogFragment.DeleteCallback {  
@@ -206,9 +215,9 @@ private fun showDeleteDialog(position: Int) {
 }
 ```
 ## 🔄 Recyclerview Item Drag
-ViewModel에는 reMapReopsitories()라는 함수를 만들어 아이템의 포지션을 바꿔주도록 하였습니다.
+ViewModel에는 reMapReopsitories()라는 함수를 만들어 아이템의 포지션을 바꿔주도록 하였습니다.  
 currentPosition과 targetPosition은 ItemTouchCallback의 onMove메서드가 호출될 때 받아올 수 있습니다.
-
+  
 **<GithubRepoViewModel.kt>**
 ```
 fun reapRepositories(currentPosition:Int, targetPosition: Int){  
