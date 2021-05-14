@@ -1,5 +1,5 @@
 <p align="center">
-<img src = "https://user-images.githubusercontent.com/56873136/118261450-87e3c700-b4ee-11eb-8d2b-9737ef886547.gif" width = 30%>   <img src = "https://user-images.githubusercontent.com/56873136/118255120-d68d6300-b4e6-11eb-871b-8b8956ac6d8b.gif" width = 30%></p>
+<img src = "https://user-images.githubusercontent.com/56873136/118261450-87e3c700-b4ee-11eb-8d2b-9737ef886547.gif" width = 26%>   <img src = "https://user-images.githubusercontent.com/56873136/118262639-21f83f00-b4f0-11eb-8f45-ca76af74e454.gif" width = 26%>  <img src = "https://user-images.githubusercontent.com/56873136/118262409-d34aa500-b4ef-11eb-8f79-9a28e9f69c7c.gif" width = 26%></p>
   
   
 ### 👋 SignUpFragment  
