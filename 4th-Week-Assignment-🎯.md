@@ -1,3 +1,4 @@
+
 <p align="center">
 <img src = "https://user-images.githubusercontent.com/56873136/118261450-87e3c700-b4ee-11eb-8d2b-9737ef886547.gif" width = 26%>   <img src = "https://user-images.githubusercontent.com/56873136/118262639-21f83f00-b4f0-11eb-8f45-ca76af74e454.gif" width = 26%>  <img src = "https://user-images.githubusercontent.com/56873136/118262409-d34aa500-b4ef-11eb-8f79-9a28e9f69c7c.gif" width = 26%></p>
   
@@ -128,22 +129,24 @@ class SignUpRepositoryImpl @Inject constructor(
   
 ```
 fun getSignUpResult() {  
-    signUpRepository.signUp(  
-        RequestSignUp(  
-            email = email.value,  
-		    password = password.value,  
-	        sex = sex.value,  
-			nickname = nickname.value,  
-		    phone = phoneNumber.value,  
-		    birth = birthday.value  
-	     )  
-    ).subscribeOn(Schedulers.io())  
-        .observeOn(AndroidSchedulers.mainThread())  
-        .subscribe({  
-		    _isSuccessed.postValue(it.success)  
-        }, {  
-	        _isSuccessed.postValue(false)  
-     })  
+    addDisposable(  
+        signUpRepository.signUp(  
+            RequestSignUp(  
+                email = email.value,  
+			    password = password.value,  
+			    sex = sex.value,  
+			    nickname = nickname.value,  
+			    phone = phoneNumber.value,  
+			    birth = birthday.value  
+		    )  
+        ).subscribeOn(Schedulers.io())  
+            .observeOn(AndroidSchedulers.mainThread())  
+            .subscribe({  
+		    	_isSuccessed.postValue(it.success)  
+            }, {  
+			    _isSuccessed.postValue(false)  
+            })  
+     )  
 }
 ```
 
@@ -179,3 +182,26 @@ data class ResponseRepository(
 	)
 }
 ```
+
+### 🔨Composite Disposable 관리를 위한 BaseViewModel 작성
+
+✅ RxJava의 구독, 발행 패턴에서 야기할 수 있는 메모리 누수를 막기 위해 CompositeDisposable을 사용하였습니다.  
+
+✅ CompositeDisposable 클래스를 이용하면 발행한 모든 구독을 안드로이드 라이프사이클에 맞춰 한번에 모두 해제할 수 있습니다.
+
+✅ 안드로이드의 View가 Destroy될 때 composite disposable을 해제 시켜주었습니다.  
+
+```
+abstract class BaseViewModel: ViewModel() {  
+    private val compositeDisposable = CompositeDisposable()  
+  
+    protected fun addDisposable(disposable: Disposable) {  
+        compositeDisposable.add(disposable)  
+    }  
+  
+    override fun onCleared() {  
+        compositeDisposable.dispose()  
+        super.onCleared()  
+    }  
+}
+```  
